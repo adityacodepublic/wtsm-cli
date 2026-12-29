@@ -1,6 +1,6 @@
 {
   "name": "wtsm",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Windows Terminal Session Manager",
   "type": "module",
   "main": "./dist/index.mjs",
@@ -27,13 +27,13 @@
     "cli",
     "wt"
   ],
-  "homepage": "https://github.com/adityacodepublic/wts-cli#readme",
+  "homepage": "https://github.com/adityacodepublic/wtsm-cli#readme",
   "bugs": {
-    "url": "https://github.com/adityacodepublic/wts-cli/issues"
+    "url": "https://github.com/adityacodepublic/wtsm-cli/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/adityacodepublic/wts-cli.git"
+    "url": "https://github.com/adityacodepublic/wtsm-cli.git"
   },
   "author": "adityacodepublic (https://github.com/adityacodepublic)",
   "license": "MIT",
