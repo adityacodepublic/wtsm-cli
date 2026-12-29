@@ -2,7 +2,7 @@
 
 A CLI tool to define, save, and launch named Windows Terminal sessions with specific layouts and commands.
 
-![Windows Terminal Session Manager demo](docs/demo.gif)
+![Windows Terminal Session Manager demo](https://raw.githubusercontent.com/adityacodepublic/wtsm-cli/main/docs/demo.gif)
 
 ## Installation
 
