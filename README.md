@@ -1,78 +1,76 @@
 # Windows Terminal Session Manager (`s`)
 
-A CLI tool to define, save, and launch named Windows Terminal sessions with specific layouts and commands.
+Save multi-tab Windows Terminal layouts and startup commands, then relaunch them with a single command.
 
 ![Windows Terminal Session Manager demo](https://raw.githubusercontent.com/adityacodepublic/wtsm-cli/main/docs/demo.gif)
 
-## Installation
+## Install
 
-Ensure the tool is linked globally:
+Requires Node.js 18+ and Windows Terminal (`wt`).
 
 ```bash
-npm i wtsm -g
+npm install -g wtsm
 ```
 
-## Usage Guide
+## Usage
 
-### 1. Creating & Managing Sessions
-
-**Create a new session:**
+### Create a session and add tabs
 
 ```bash
-s create <name>
-# Example:
 s create work
+
+cd C:\Projects\api
+s add work          # prompts for an optional startup command (e.g. npm run dev)
+
+cd C:\Projects\web
+s add               # no name -> pick an existing session interactively
 ```
 
-**Add current directory to a session:**
-Navigate to the folder you want to add, then run:
+You can also run `s <name> add` from any folder to append the current working directory.
 
-```bash
-s add <name>
-# Example:
-cd C:\Projects\MyBackend
-s add work
-```
-
-_It will ask for an optional startup command (e.g., `npm start` or `git status`)._
-
-**Add interactively:**
-If you don't provide a name, it will show a list:
-
-```bash
-s add
-```
-
-_(Type the number or name of the session to select it)_
-
-### 2. Viewing Sessions
-
-**Interactive Explorer:**
+### Browse or delete sessions
 
 ```bash
 s ls
 ```
 
-- **↑ / ↓**: Navigate the list of sessions.
-- **→**: View tabs inside the selected session.
-- **Ctrl+D**: Delete the selected session or tab.
-- **q**, **Esc**, or **Ctrl+C**: Exit.
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Move between sessions |
+| `→` | Inspect tabs inside the selected session |
+| `Ctrl+D` | Delete the selected session or tab |
+| `q` / `Esc` / `Ctrl+C` | Exit |
 
-### 3. Launching Sessions
-
-**Launch a session:**
+### Launch a session
 
 ```bash
-s <name>
-# Example:
-s work
-
-# Open in current Windows Terminal window: --current or -c
-s work -c
+s work              # open all saved tabs in a new Windows Terminal window
+s work -c           # open in the current Windows Terminal window (--current)
 ```
 
-### 4 Not implemented features
+## How it works
 
-- currently only supports powershell
-- Automatically use current shell profile
-- Pane capture
+```text
+s create / s add ──▶ ~/.wts-sessions.json   ({ name: [{ path, command }] })
+                               │
+s <name> [-c]                  ▼
+             Build wt.exe args (-p "Windows PowerShell" -d <path> ...)
+                               │
+               ┌───────────────┴───────────────┐
+               ▼ (-c inside WT_SESSION)        ▼ (default or fallback)
+        wt -w 0 <tabs>                  detached wt <tabs>
+        (current window)                  (new window)
+```
+
+- Session definitions are stored as plain JSON at `~/.wts-sessions.json`.
+- When `-c` / `--current` is passed, `s` checks `process.env.WT_SESSION` before targeting `-w 0` and falls back to a detached new window if targeting the current window fails.
+- Each tab with a startup command launches `powershell -NoExit -Command <cmd>` so the shell stays open after the command runs.
+
+## Limitations
+
+- Tabs currently launch with the `Windows PowerShell` profile only.
+- Does not auto-detect the active shell profile or capture already-open terminal panes.
+
+## License
+
+[MIT](LICENSE.md)
