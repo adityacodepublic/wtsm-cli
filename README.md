@@ -1,5 +1,7 @@
 # Windows Terminal Session Manager (`s`)
 
+[![npm version](https://img.shields.io/npm/v/wtsm?logo=npm)](https://www.npmjs.com/package/wtsm)
+
 Save multi-tab Windows Terminal layouts and startup commands, then relaunch them with a single command.
 
 ![Windows Terminal Session Manager demo](https://raw.githubusercontent.com/adityacodepublic/wtsm-cli/main/docs/demo.gif)
